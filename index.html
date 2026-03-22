@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteLock - MVP</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- IMPORTANT: Replace YOUR_MAPMYINDIA_API_KEY with your actual map API key -->
+    <script src="https://apis.mappls.com/advancedmaps/api/1d2af117e376127bda8218bc0f6d2e45/map_sdk?layer=vector&v=3.0"></script>
+    <script src="https://apis.mappls.com/advancedmaps/api/1d2af117e376127bda8218bc0f6d2e45/map_sdk_plugins?v=3.0"></script>
+</head>
+<body>
+    <div id="top-bar">
+        <h1>RouteLock <span id="status-badge" class="badge online">Online</span></h1>
+    </div>
+
+    <div id="map"></div>
+
+    <div id="tooltip" class="tooltip">
+        <p>Start moving to record your route, then lock it!</p>
+        <button id="close-tooltip">✕</button>
+    </div>
+
+    <div id="bottom-panel">
+        <div class="controls-row">
+            <button id="btn-lock" class="btn primary">
+                <span class="icon">🔒</span> Lock Route
+            </button>
+            <button id="btn-return" class="btn secondary" disabled>
+                <span class="icon">↩</span> Return via Same Route
+            </button>
+        </div>
+        <div class="controls-row toggles">
+            <label class="toggle-container">
+                <input type="checkbox" id="toggle-offline">
+                <span class="checkmark"></span>
+                Offline Mode
+            </label>
+            <label class="toggle-container" title="Use this to simulate movement if GPS is unavailable">
+                <input type="checkbox" id="toggle-simulation">
+                <span class="checkmark"></span>
+                Simulate Movement
+            </label>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
